@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<undetected-mutations>
+<program-version>mutation-test version: 1.8.0</program-version>
+<elapsed>0:10:27.941788</elapsed>
+<result rating="B" success="true"/>
+<rules>
+<ruleset document="mutation_test_v2.xml"/></rules>
+<file name="lib/utils/booking_logic.dart">
+<mutation line="193">
+<original>    return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));</original>
+<modified>    return now.isAfter(waktuPinjam.add(const Duration(hours: 1)));</modified>
+</mutation>
+<mutation line="193">
+<original>    return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));</original>
+<modified>    return now.isAfter(waktuPinjam.subtract(const Duration(hours: 0)));</modified>
+</mutation>
+<mutation line="193">
+<original>    return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));</original>
+<modified>    return now.isAfter(waktuPinjam.subtract(const Duration(hours: 2)));</modified>
+</mutation>
+<mutation line="193">
+<original>    return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));</original>
+<modified>    return !now.isBefore(waktuPinjam.subtract(const Duration(hours: 1)));</modified>
+</mutation>
+</file>
+</undetected-mutations>
