@@ -1,0 +1,303 @@
+<?xml version="1.0"?>
+<testsuites>
+  <testsuite id="0" name="logika.and_ke_or" package="logika.and_ke_or" tests="2" failures="0" errors="0" time="16.568" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line36_logika.and_ke_or_0" classname="lib/utils/booking_logic.dart" time="8.367"/>
+    <testcase name="Line167_logika.and_ke_or_0" classname="lib/utils/booking_logic.dart" time="8.201"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="1" name="logika.or_ke_and" package="logika.or_ke_and" tests="1" failures="0" errors="0" time="8.105" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line183_logika.or_ke_and_0" classname="lib/utils/booking_logic.dart" time="8.105"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="2" name="relasional.eq_ke_neq" package="relasional.eq_ke_neq" tests="9" failures="0" errors="0" time="73.777" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line57_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.207"/>
+    <testcase name="Line120_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.112"/>
+    <testcase name="Line121_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.151"/>
+    <testcase name="Line130_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.059000000000001"/>
+    <testcase name="Line167_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.075"/>
+    <testcase name="Line172_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.259"/>
+    <testcase name="Line173_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.387"/>
+    <testcase name="Line183_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.22"/>
+    <testcase name="Line183_relasional.eq_ke_neq_0" classname="lib/utils/booking_logic.dart" time="8.303"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="3" name="relasional.neq_ke_eq" package="relasional.neq_ke_eq" tests="3" failures="0" errors="0" time="24.727" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line168_relasional.neq_ke_eq_0" classname="lib/utils/booking_logic.dart" time="8.271"/>
+    <testcase name="Line176_relasional.neq_ke_eq_0" classname="lib/utils/booking_logic.dart" time="8.189"/>
+    <testcase name="Line184_relasional.neq_ke_eq_0" classname="lib/utils/booking_logic.dart" time="8.267"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="4" name="relasional.before_ke_after" package="relasional.before_ke_after" tests="1" failures="0" errors="0" time="8.224" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line36_relasional.before_ke_after_0" classname="lib/utils/booking_logic.dart" time="8.224"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="5" name="relasional.after_ke_before" package="relasional.after_ke_before" tests="2" failures="0" errors="0" time="16.456" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line36_relasional.after_ke_before_0" classname="lib/utils/booking_logic.dart" time="8.277000000000001"/>
+    <testcase name="Line193_relasional.after_ke_before_0" classname="lib/utils/booking_logic.dart" time="8.178"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="6" name="aritmatika.subtract_ke_add" package="aritmatika.subtract_ke_add" tests="1" failures="1" errors="0" time="8.059000000000001" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line193_aritmatika.subtract_ke_add_0" classname="lib/utils/booking_logic.dart" time="8.059000000000001">
+      <failure type="undetected" message="All tests passed despite changing the code!">
+File: lib/utils/booking_logic.dart
+Line: 193
+Original line:     return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));
+Mutation:     return now.isAfter(waktuPinjam.add(const Duration(hours: 1)));
+</failure>
+    </testcase>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="7" name="aritmatika.konstanta_durasi" package="aritmatika.konstanta_durasi" tests="2" failures="2" errors="0" time="16.136" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line193_aritmatika.konstanta_durasi_0" classname="lib/utils/booking_logic.dart" time="8.11">
+      <failure type="undetected" message="All tests passed despite changing the code!">
+File: lib/utils/booking_logic.dart
+Line: 193
+Original line:     return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));
+Mutation:     return now.isAfter(waktuPinjam.subtract(const Duration(hours: 0)));
+</failure>
+    </testcase>
+    <testcase name="Line193_aritmatika.konstanta_durasi_1" classname="lib/utils/booking_logic.dart" time="8.025">
+      <failure type="undetected" message="All tests passed despite changing the code!">
+File: lib/utils/booking_logic.dart
+Line: 193
+Original line:     return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));
+Mutation:     return now.isAfter(waktuPinjam.subtract(const Duration(hours: 2)));
+</failure>
+    </testcase>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="8" name="ekspresi.hapus_continue" package="ekspresi.hapus_continue" tests="2" failures="0" errors="0" time="16.362000000000002" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line102_ekspresi.hapus_continue_0" classname="lib/utils/booking_logic.dart" time="8.212"/>
+    <testcase name="Line120_ekspresi.hapus_continue_0" classname="lib/utils/booking_logic.dart" time="8.15"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="9" name="ekspresi.balik_komparator" package="ekspresi.balik_komparator" tests="1" failures="0" errors="0" time="8.24" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line149_ekspresi.balik_komparator_0" classname="lib/utils/booking_logic.dart" time="8.24"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="10" name="ekspresi.status_submitted" package="ekspresi.status_submitted" tests="2" failures="0" errors="0" time="16.433" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line123_ekspresi.status_submitted_0" classname="lib/utils/booking_logic.dart" time="8.233"/>
+    <testcase name="Line168_ekspresi.status_submitted_0" classname="lib/utils/booking_logic.dart" time="8.199"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="11" name="ekspresi.status_approval1" package="ekspresi.status_approval1" tests="3" failures="0" errors="0" time="24.504" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line123_ekspresi.status_approval1_0" classname="lib/utils/booking_logic.dart" time="8.073"/>
+    <testcase name="Line171_ekspresi.status_approval1_0" classname="lib/utils/booking_logic.dart" time="8.255"/>
+    <testcase name="Line176_ekspresi.status_approval1_0" classname="lib/utils/booking_logic.dart" time="8.174"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="12" name="ekspresi.status_approval2" package="ekspresi.status_approval2" tests="4" failures="0" errors="0" time="32.713" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line92_ekspresi.status_approval2_0" classname="lib/utils/booking_logic.dart" time="8.277000000000001"/>
+    <testcase name="Line123_ekspresi.status_approval2_0" classname="lib/utils/booking_logic.dart" time="8.152000000000001"/>
+    <testcase name="Line182_ekspresi.status_approval2_0" classname="lib/utils/booking_logic.dart" time="8.106"/>
+    <testcase name="Line184_ekspresi.status_approval2_0" classname="lib/utils/booking_logic.dart" time="8.176"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="13" name="ekspresi.status_ongoing" package="ekspresi.status_ongoing" tests="2" failures="0" errors="0" time="16.764" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line92_ekspresi.status_ongoing_0" classname="lib/utils/booking_logic.dart" time="8.434000000000001"/>
+    <testcase name="Line121_ekspresi.status_ongoing_0" classname="lib/utils/booking_logic.dart" time="8.33"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="14" name="logika.negasi_if" package="logika.negasi_if" tests="14" failures="0" errors="0" time="114.921" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line103_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.217"/>
+    <testcase name="Line121_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.184000000000001"/>
+    <testcase name="Line123_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.149000000000001"/>
+    <testcase name="Line130_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.141"/>
+    <testcase name="Line132_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.263"/>
+    <testcase name="Line134_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.155"/>
+    <testcase name="Line167_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.27"/>
+    <testcase name="Line168_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.31"/>
+    <testcase name="Line172_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.309000000000001"/>
+    <testcase name="Line173_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.204"/>
+    <testcase name="Line176_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.163"/>
+    <testcase name="Line179_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.129"/>
+    <testcase name="Line183_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.219"/>
+    <testcase name="Line184_logika.negasi_if_0" classname="lib/utils/booking_logic.dart" time="8.202"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="15" name="logika.negasi_if_continue" package="logika.negasi_if_continue" tests="2" failures="0" errors="0" time="17.276" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line102_logika.negasi_if_continue_0" classname="lib/utils/booking_logic.dart" time="8.252"/>
+    <testcase name="Line120_logika.negasi_if_continue_0" classname="lib/utils/booking_logic.dart" time="9.024000000000001"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="16" name="logika.negasi_operand_or" package="logika.negasi_operand_or" tests="2" failures="0" errors="0" time="16.324" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line183_logika.negasi_operand_or_1" classname="lib/utils/booking_logic.dart" time="8.156"/>
+    <testcase name="Line183_logika.negasi_operand_or_0" classname="lib/utils/booking_logic.dart" time="8.168000000000001"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="17" name="logika.hapus_negasi" package="logika.hapus_negasi" tests="2" failures="0" errors="0" time="16.697" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line102_logika.hapus_negasi_0" classname="lib/utils/booking_logic.dart" time="8.607"/>
+    <testcase name="Line107_logika.hapus_negasi_0" classname="lib/utils/booking_logic.dart" time="8.09"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="18" name="relasional.before_ke_before_eq" package="relasional.before_ke_before_eq" tests="1" failures="0" errors="0" time="8.141" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line36_relasional.before_ke_before_eq_0" classname="lib/utils/booking_logic.dart" time="8.141"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="19" name="relasional.after_ke_after_eq" package="relasional.after_ke_after_eq" tests="2" failures="1" errors="0" time="16.36" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line36_relasional.after_ke_after_eq_0" classname="lib/utils/booking_logic.dart" time="8.196"/>
+    <testcase name="Line193_relasional.after_ke_after_eq_0" classname="lib/utils/booking_logic.dart" time="8.164">
+      <failure type="undetected" message="All tests passed despite changing the code!">
+File: lib/utils/booking_logic.dart
+Line: 193
+Original line:     return now.isAfter(waktuPinjam.subtract(const Duration(hours: 1)));
+Mutation:     return !now.isBefore(waktuPinjam.subtract(const Duration(hours: 1)));
+</failure>
+    </testcase>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="23" name="aritmatika.bagi_ke_kali" package="aritmatika.bagi_ke_kali" tests="1" failures="0" errors="0" time="7.264" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line58_aritmatika.bagi_ke_kali_0" classname="lib/utils/booking_logic.dart" time="7.264"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="24" name="ekspresi.hapus_pemanggilan1" package="ekspresi.hapus_pemanggilan1" tests="2" failures="0" errors="0" time="16.314" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line103_ekspresi.hapus_pemanggilan1_0" classname="lib/utils/booking_logic.dart" time="8.149000000000001"/>
+    <testcase name="Line121_ekspresi.hapus_pemanggilan1_0" classname="lib/utils/booking_logic.dart" time="8.164"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="25" name="ekspresi.hapus_pemanggilan2" package="ekspresi.hapus_pemanggilan2" tests="1" failures="0" errors="0" time="8.194" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line147_ekspresi.hapus_pemanggilan2_0" classname="lib/utils/booking_logic.dart" time="8.194"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="26" name="ekspresi.ganti_operand_a_ke_b" package="ekspresi.ganti_operand_a_ke_b" tests="5" failures="0" errors="0" time="40.963" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line154_ekspresi.ganti_operand_a_ke_b_0" classname="lib/utils/booking_logic.dart" time="8.1"/>
+    <testcase name="Line154_ekspresi.ganti_operand_a_ke_b_0" classname="lib/utils/booking_logic.dart" time="8.279"/>
+    <testcase name="Line154_ekspresi.ganti_operand_a_ke_b_0" classname="lib/utils/booking_logic.dart" time="8.195"/>
+    <testcase name="Line154_ekspresi.ganti_operand_a_ke_b_0" classname="lib/utils/booking_logic.dart" time="8.18"/>
+    <testcase name="Line155_ekspresi.ganti_operand_a_ke_b_0" classname="lib/utils/booking_logic.dart" time="8.208"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+  <testsuite id="27" name="ekspresi.ganti_operand_b_ke_a" package="ekspresi.ganti_operand_b_ke_a" tests="5" failures="0" errors="0" time="40.823" timestamp="2026-12-07T10:17:20" hostname="LAPTOP-1TG478AJ">
+    <properties>
+      <property name="test_runner" value="mutation_test"/>
+      <property name="version" value="mutation-test version: 1.8.0"/>
+    </properties>
+    <testcase name="Line154_ekspresi.ganti_operand_b_ke_a_0" classname="lib/utils/booking_logic.dart" time="8.198"/>
+    <testcase name="Line155_ekspresi.ganti_operand_b_ke_a_0" classname="lib/utils/booking_logic.dart" time="8.13"/>
+    <testcase name="Line155_ekspresi.ganti_operand_b_ke_a_0" classname="lib/utils/booking_logic.dart" time="8.131"/>
+    <testcase name="Line155_ekspresi.ganti_operand_b_ke_a_0" classname="lib/utils/booking_logic.dart" time="8.139"/>
+    <testcase name="Line155_ekspresi.ganti_operand_b_ke_a_0" classname="lib/utils/booking_logic.dart" time="8.223"/>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+</testsuites>

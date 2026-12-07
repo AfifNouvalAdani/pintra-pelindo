@@ -1,0 +1,118 @@
+# Analisis Mutation Analysis — Iterasi 2 (Perbaikan MR)
+
+Dokumen kerja eksperimen (bahan Bab IV), lanjutan dari `ANALISIS_MUTASI.md` (iterasi 1).
+Laporan tool: `mutation-test-report-v2/` (run 2026-12-07).
+
+## 1. Desain eksperimen iterasi 2
+
+Satu-satunya yang berubah antara iterasi 1 dan iterasi 2 adalah **test suite**:
+
+| Komponen | Iterasi 1 | Iterasi 2 |
+|---|---|---|
+| Kode yang diuji (`lib/utils/booking_logic.dart`) | sama | **sama, tidak diubah** |
+| Baris & operator mutasi | `mutation_test.xml` | `mutation_test_v2.xml`: **identik**, hanya perintah test yang berbeda |
+| Jumlah mutant | 72 | 72 (mutant yang sama persis) |
+| Test suite | `test/booking_logic_mt_test.dart`: MR-1 s.d. MR-11 | `test/booking_logic_mt_v2_test.dart`: MR-1 s.d. MR-11 (identik) **+ MR-12 s.d. MR-18** |
+
+Perintah:
+```bash
+flutter test test/booking_logic_mt_v2_test.dart
+dart run mutation_test mutation_test_v2.xml --no-builtin -f all -o mutation-test-report-v2
+```
+
+Eksekusi MT iterasi 2 pada program asli: **19/19 test lulus**, tidak ada pelanggaran MR.
+
+## 2. MR tambahan iterasi 2
+
+Setiap MR diturunkan dari **sifat domain** modul peminjaman, bukan dari isi kode mutant.
+Arah perbaikannya ditentukan oleh analisis mutant survived pada iterasi 1.
+
+| MR | Fungsi | Source input | Transformasi | Relasi output | Sifat domain | Menyasar survived iterasi 1 |
+|---|---|---|---|---|---|---|
+| MR-12 Penambahan Jadwal Tidak Beririsan | availableVehicleIds | jadwal acak + rentang query | tambah jadwal pemblokir yang **tidak beririsan** dengan query (termasuk bersentuhan tepat di tepi) | output identik | jadwal di luar rentang tidak memengaruhi ketersediaan | #1 (`&&` → `\|\|`) |
+| MR-13 Status Pemblokir Lengkap | availableVehicleIds | satu jadwal SUBMITTED beririsan | status → APPROVAL_2 / APPROVAL_3 / ON_GOING | \|follow-up\| < \|source\| | setiap status pemblokir harus memblokir (perluasan MR-10) | #2 (APPROVAL_2 tidak memblokir) |
+| MR-14 Invariansi Jadwal Sendiri | classifyVehicles | jadwal acak | tambah jadwal dengan id = booking yang sedang diedit | klasifikasi identik | jadwal milik sendiri tidak memengaruhi pilihan kendaraannya | #3 (booking sendiri tidak dilewati) |
+| MR-15 Permutasi Daftar Kendaraan | classifyVehicles | daftar kendaraan | acak urutan `vehicleIds` | urutan kategori output identik | urutan tampilan tidak bergantung urutan data dari basis data | #4 (sort dihapus) |
+| MR-16 Posisi Kendaraan Terblokir | classifyVehicles | kendaraan target free | tambah jadwal ON_GOING pada target | posisi target follow-up ≥ source | kendaraan yang tidak bisa dipilih tidak boleh naik ke atas daftar | #5 (komparator dibalik) |
+| MR-17 Hierarki Persetujuan Lengkap | approveTransition | manager divisi pada SUBMITTED | → operator pada APPROVAL_1 → admin/manager_umum pada APPROVAL_2 (jabatan sama) | level status naik tegas di tiap tahap | rantai persetujuan berjenjang (perluasan MR-9) | #6–#11 (cabang manager divisi & manager_umum) |
+| MR-18 Monotonisitas Waktu Akses Form | isFormAvailable | waktu pinjam, now | now + d (d > 0) | jika source tersedia, follow-up juga tersedia | form yang sudah terbuka tidak tertutup lagi seiring waktu | #12 (`isAfter` → `isBefore`) |
+
+## 3. Hasil
+
+| | Iterasi 1 | Iterasi 2 |
+|---|---|---|
+| Jumlah MR | 11 | 18 |
+| Total mutant | 72 | 72 |
+| Killed | 56 | **68** |
+| Survived | 16 | **4** |
+| Equivalent | 0 | 0 |
+| Timeout | 0 | 0 |
+| **Mutation score** | **77,78%** | **94,44%** |
+
+Mutation score = Killed / (Total − Equivalent) × 100% = 68 / (72 − 0) × 100% = **94,44%**
+
+Per fungsi:
+
+| Fungsi | Iterasi 1 | Iterasi 2 |
+|---|---|---|
+| isTimeConflict | 4/5 (80,0%) | 5/5 (100%) |
+| calculateCompleteness | 2/2 (100%) | 2/2 (100%) |
+| availableVehicleIds | 7/8 (87,5%) | 8/8 (100%) |
+| classifyVehicles | 14/17 (82,4%) | 17/17 (100%) |
+| swapVehicles | 10/10 (100%) | 10/10 (100%) |
+| approveTransition | 19/25 (76,0%) | 25/25 (100%) |
+| isFormAvailable | 0/5 (0%) | 1/5 (20,0%) |
+
+## 4. Verifikasi: MR mana yang membunuh mutant survived iterasi 1
+
+Ke-12 mutant yang survived pada iterasi 1 lalu killed pada iterasi 2 diterapkan satu per satu,
+dan suite iterasi 2 dijalankan untuk mencatat MR yang gagal:
+
+| # | Mutant (survived di iterasi 1) | MR yang gagal di iterasi 2 |
+|---|---|---|
+| 1 | L36 `&&` → `\|\|` | MR-12 |
+| 2 | L92 `APPROVAL_2` dihapus dari `blockingStatuses` | MR-13 |
+| 3 | L120 `continue` booking sendiri dihapus | MR-14 |
+| 4 | L147 `result.sort(...)` dihapus | MR-15 |
+| 5 | L149 komparator sort dibalik | MR-16 |
+| 6 | L168 `!=` → `==` | MR-17 |
+| 7 | L168 `'SUBMITTED'` → `'APPROVAL_1'` | MR-17 |
+| 8 | L168 negasi kondisi if | MR-17 |
+| 9 | L171 `'APPROVAL_1'` → `'APPROVAL_2'` | MR-17 |
+| 10 | L183 `role == 'manager_umum'` → `!=` | MR-17 |
+| 11 | L183 negasi operand `manager_umum` | MR-17 |
+| 12 | L193 `isAfter` → `isBefore` | MR-18 |
+
+Setiap mutant hanya dibunuh oleh MR baru yang dirancang untuk sifat domain terkait.
+MR-1 s.d. MR-11 tetap tidak mendeteksinya, konsisten dengan hasil iterasi 1.
+
+## 5. Mutant yang tetap survived (4) — batas kemampuan Metamorphic Testing
+
+| # | Baris | Mutasi | Bukti non-equivalent |
+|---|---|---|---|
+| 1 | 193 | H-1 jam → H+1 jam (`.subtract` → `.add`) | waktuPinjam 10:00, now 09:30 → asli `true`, mutant `false` |
+| 2 | 193 | H-1 jam → H-0 jam | now 09:30 → asli `true`, mutant `false` |
+| 3 | 193 | H-1 jam → H-2 jam | now 08:30 → asli `false`, mutant `true` |
+| 4 | 193 | `>` → `≥` | now tepat 09:00 → asli `false`, mutant `true` |
+
+Keempatnya **bukan equivalent mutant**, tetapi tidak dapat dideteksi oleh relasi metamorfik:
+- Mutant tetap bergantung hanya pada selisih `now − waktuPinjam`, sehingga **MR-3 (translasi)** tetap terpenuhi.
+- Mutant tetap monoton terhadap waktu, sehingga **MR-18 (monotonisitas)** tetap terpenuhi.
+- Yang berubah hanya **letak titik batas** (H-1 jam). Untuk mendeteksinya diperlukan pernyataan nilai pasti,
+  misalnya "tepat 1 jam sebelum waktu pinjam hasilnya harus `false`". Itu adalah **test oracle**, bukan relasi
+  antar-eksekusi. Menambahkannya akan keluar dari pendekatan Metamorphic Testing.
+
+Ini adalah **keterbatasan inheren MT**: fault berupa pergeseran konstanta batas yang mempertahankan seluruh
+sifat relasional fungsi tidak dapat dideteksi tanpa oracle.
+
+## 6. Ancaman terhadap validitas (untuk Bab IV / V)
+
+1. **Bias perancangan (overfitting).** MR-12 s.d. MR-18 dirancang setelah melihat mutant survived iterasi 1,
+   sehingga kenaikan skor sebagian dipengaruhi pengetahuan tentang mutant tersebut. Mitigasi: setiap MR baru
+   dirumuskan dari sifat domain yang dapat dijelaskan tanpa merujuk ke kode mutant (kolom "Sifat domain"
+   pada bagian 2), dan himpunan mutant serta operator tidak diubah antar-iterasi.
+2. **Mutant yang sama.** Kedua iterasi diuji pada 72 mutant yang identik, sehingga perbandingan skor sebanding.
+3. **Kode tidak diubah.** Seluruh peningkatan berasal dari test suite; `lib/utils/booking_logic.dart` identik
+   pada kedua iterasi.
+4. **Lingkungan.** Iterasi 2 dijalankan pada Flutter 3.50.1 (iterasi 1 pada versi Flutter sebelumnya).
+   Suite iterasi 1 sudah dijalankan ulang pada Flutter 3.50.1 dan tetap lulus seluruhnya.
