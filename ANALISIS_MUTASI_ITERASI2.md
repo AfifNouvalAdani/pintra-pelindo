@@ -1,7 +1,8 @@
 # Analisis Mutation Analysis — Iterasi 2 (Perbaikan MR)
 
 Dokumen kerja eksperimen (bahan Bab IV), lanjutan dari `ANALISIS_MUTASI.md` (iterasi 1).
-Laporan tool: `mutation-test-report-v2/` (run 2026-12-07).
+Laporan tool: `mutation-test-report-v2/` (run 2026-12-17, setelah revisi relasi MR-8 dan MR-11).
+Laporan run sebelumnya (2026-12-07) dicadangkan di `backup-laporan-mutasi-20261217/mutation-test-report-v2/`.
 
 ## 1. Desain eksperimen iterasi 2
 
@@ -12,7 +13,8 @@ Satu-satunya yang berubah antara iterasi 1 dan iterasi 2 adalah **test suite**:
 | Kode yang diuji (`lib/utils/booking_logic.dart`) | sama | **sama, tidak diubah** |
 | Baris & operator mutasi | `mutation_test.xml` | `mutation_test_v2.xml`: **identik**, hanya perintah test yang berbeda |
 | Jumlah mutant | 72 | 72 (mutant yang sama persis) |
-| Test suite | `test/booking_logic_mt_test.dart`: MR-1 s.d. MR-11 | `test/booking_logic_mt_v2_test.dart`: MR-1 s.d. MR-11 (identik) **+ MR-12 s.d. MR-18** |
+| Test suite | `test/booking_logic_mt_test.dart`: MR-1 s.d. MR-11 (12 blok `test()`) | `test/booking_logic_mt_v2_test.dart`: MR-1 s.d. MR-11 (identik, 12 blok `test()`) **+ MR-12 s.d. MR-18** (7 blok), total 19 blok |
+| Lingkungan | Flutter 3.50.1 (stable), Dart 3.14.0 | Flutter 3.50.1 (stable), Dart 3.14.0 |
 
 Perintah:
 ```bash
@@ -21,6 +23,11 @@ dart run mutation_test mutation_test_v2.xml --no-builtin -f all -o mutation-test
 ```
 
 Eksekusi MT iterasi 2 pada program asli: **19/19 test lulus**, tidak ada pelanggaran MR.
+
+Revisi 2026-12-17: relasi MR-8 dan MR-11 diubah secara identik di kedua suite (MR-8: source disetujui,
+follow-up ditolak; MR-11: `category.index` follow-up > source). MR lain tidak diubah. Setelah revisi,
+kedua iterasi dijalankan ulang pada versi Flutter yang sama. Skor dan daftar mutan survived kedua iterasi
+identik dengan run sebelumnya, sehingga tidak ada mutan yang statusnya berubah.
 
 ## 2. MR tambahan iterasi 2
 
@@ -85,8 +92,13 @@ dan suite iterasi 2 dijalankan untuk mencatat MR yang gagal:
 
 Setiap mutant hanya dibunuh oleh MR baru yang dirancang untuk sifat domain terkait.
 MR-1 s.d. MR-11 tetap tidak mendeteksinya, konsisten dengan hasil iterasi 1.
+Tabel di atas berasal dari verifikasi per mutant pada run 2026-12-07 dan tetap berlaku setelah revisi
+MR-8/MR-11 (2026-12-17), karena:
+- ke-12 mutant tersebut masih survived pada iterasi 1 yang baru (run 2026-12-17), sehingga MR-1 s.d. MR-11
+  hasil revisi tetap tidak mendeteksinya; dan
+- MR-12 s.d. MR-18 tidak berubah, sehingga MR yang gagal untuk setiap mutant tetap sama.
 
-## 5. Mutant yang tetap survived (4) — batas kemampuan Metamorphic Testing
+## 5. Mutant yang tetap survived (4) — tidak terdeteksi oleh MR yang dirancang
 
 | # | Baris | Mutasi | Bukti non-equivalent |
 |---|---|---|---|
@@ -95,15 +107,14 @@ MR-1 s.d. MR-11 tetap tidak mendeteksinya, konsisten dengan hasil iterasi 1.
 | 3 | 193 | H-1 jam → H-2 jam | now 08:30 → asli `false`, mutant `true` |
 | 4 | 193 | `>` → `≥` | now tepat 09:00 → asli `false`, mutant `true` |
 
-Keempatnya **bukan equivalent mutant**, tetapi tidak dapat dideteksi oleh relasi metamorfik:
+Keempatnya **bukan equivalent mutant**, tetapi tidak terdeteksi oleh MR yang dirancang:
 - Mutant tetap bergantung hanya pada selisih `now − waktuPinjam`, sehingga **MR-3 (translasi)** tetap terpenuhi.
 - Mutant tetap monoton terhadap waktu, sehingga **MR-18 (monotonisitas)** tetap terpenuhi.
-- Yang berubah hanya **letak titik batas** (H-1 jam). Untuk mendeteksinya diperlukan pernyataan nilai pasti,
-  misalnya "tepat 1 jam sebelum waktu pinjam hasilnya harus `false`". Itu adalah **test oracle**, bukan relasi
-  antar-eksekusi. Menambahkannya akan keluar dari pendekatan Metamorphic Testing.
+- Yang berubah hanya **letak titik batas** (H-1 jam). Tidak ada MR dalam suite ini yang relasinya
+  bergantung pada letak titik batas tersebut.
 
-Ini adalah **keterbatasan inheren MT**: fault berupa pergeseran konstanta batas yang mempertahankan seluruh
-sifat relasional fungsi tidak dapat dideteksi tanpa oracle.
+Kesimpulannya, fault berupa pergeseran konstanta batas ini **tidak terdeteksi oleh MR yang dirancang**
+(MR-3 dan MR-18). Dokumen ini tidak menyimpulkan bahwa fault tersebut mustahil dideteksi dengan MT pada umumnya.
 
 ## 6. Ancaman terhadap validitas (untuk Bab IV / V)
 
@@ -114,5 +125,5 @@ sifat relasional fungsi tidak dapat dideteksi tanpa oracle.
 2. **Mutant yang sama.** Kedua iterasi diuji pada 72 mutant yang identik, sehingga perbandingan skor sebanding.
 3. **Kode tidak diubah.** Seluruh peningkatan berasal dari test suite; `lib/utils/booking_logic.dart` identik
    pada kedua iterasi.
-4. **Lingkungan.** Iterasi 2 dijalankan pada Flutter 3.50.1 (iterasi 1 pada versi Flutter sebelumnya).
-   Suite iterasi 1 sudah dijalankan ulang pada Flutter 3.50.1 dan tetap lulus seluruhnya.
+4. **Lingkungan.** Pada run 2026-12-17, mutation analysis kedua iterasi dijalankan berurutan pada versi
+   yang sama: Flutter 3.50.1 (channel stable), Dart 3.14.0, `mutation_test` 1.8.0.

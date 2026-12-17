@@ -296,10 +296,10 @@ void main() {
           );
 
           final ctx = 'jabatan="$jabatan", operatorType=$opType';
-          expect(source.newStatus, equals('APPROVAL_2'), reason: ctx);
-          expect(source.error, isNull, reason: ctx);
+          // Relasi: source disetujui, follow-up ditolak
+          expect(source.newStatus, isNotNull, reason: ctx);
           expect(followUp.newStatus, isNull, reason: ctx);
-          expect(followUp.error, equals('Kendaraan bentrok'), reason: ctx);
+          expect(followUp.error, isNotNull, reason: ctx);
         }
       }
     });
@@ -380,7 +380,7 @@ void main() {
       VehicleCategory categoryOf(List<VehicleClass> res, String id) =>
           res.firstWhere((v) => v.vehicleId == id).category;
 
-      test('MR-11 skenario (a): free -> hard-unavailable setelah menambah jadwal ON_GOING', () {
+      test('MR-11 skenario (a): peringkat kategori naik setelah menambah jadwal ON_GOING pada kendaraan free', () {
         final rnd = Random(111);
         for (var n = 0; n < 100; n++) {
           final target = vehicles[n % vehicles.length];
@@ -403,11 +403,13 @@ void main() {
             vehicleIds: vehicles, bookings: followUpBookings,
             currentBookingId: 'b0', currentVehicleId: null,
           );
-          expect(categoryOf(followUp, target), equals(VehicleCategory.hardUnavailable));
+          // Relasi: peringkat kategori naik (category.index follow-up > category.index source)
+          expect(categoryOf(followUp, target).index,
+              greaterThan(categoryOf(source, target).index));
         }
       });
 
-      test('MR-11 skenario (b): soft-booked -> hard-unavailable setelah status jadwal diubah ke ON_GOING', () {
+      test('MR-11 skenario (b): peringkat kategori naik setelah status jadwal soft-booked diubah ke ON_GOING', () {
         final rnd = Random(112);
         for (var n = 0; n < 100; n++) {
           final target = vehicles[n % vehicles.length];
@@ -435,7 +437,9 @@ void main() {
             vehicleIds: vehicles, bookings: [...background, changed],
             currentBookingId: 'b0', currentVehicleId: null,
           );
-          expect(categoryOf(followUp, target), equals(VehicleCategory.hardUnavailable));
+          // Relasi: peringkat kategori naik (category.index follow-up > category.index source)
+          expect(categoryOf(followUp, target).index,
+              greaterThan(categoryOf(source, target).index));
         }
       });
     });

@@ -1,17 +1,19 @@
 # Analisis Mutation Analysis — Test Suite Metamorphic Testing BookingLogic
 
 Dokumen kerja eksperimen (bahan Bab IV). Dibuat dari laporan `mutation-test-report/`
-hasil run tanggal 2026-11-14.
+hasil run tanggal 2026-12-17 (setelah revisi relasi MR-8 dan MR-11). Laporan run sebelumnya
+(2026-11-14) dicadangkan di `backup-laporan-mutasi-20261217/mutation-test-report/`.
 
 ## 1. Konfigurasi eksperimen
 
 | Item | Nilai |
 |---|---|
 | Tool | `mutation_test` 1.8.0 |
+| Lingkungan | Flutter 3.50.1 (channel stable), Dart 3.14.0 |
 | Perintah | `dart run mutation_test mutation_test.xml --no-builtin -f all -o mutation-test-report` |
 | Aturan bawaan (builtin) | **Tidak dipakai**; hanya operator di `mutation_test.xml` |
 | Kode yang dimutasi | `lib/utils/booking_logic.dart`, hanya baris 7 fungsi yang diuji |
-| Test suite yang dijalankan | **Hanya** `test/booking_logic_mt_test.dart` (11 MR, 14 blok `test()`) |
+| Test suite yang dijalankan | **Hanya** `test/booking_logic_mt_test.dart` (11 MR, 12 blok `test()`) |
 | Kriteria killed | `flutter test` keluar dengan exit code ≠ 0 (minimal satu MR dilanggar) |
 | Timeout per mutan | 300 detik (tidak ada mutan yang timeout) |
 
@@ -105,12 +107,20 @@ Ringkasan penyebab:
    tidak terukur. Operator penggantian operand (`ekspresi.ganti_operand_*`) ditambahkan dan menghasilkan
    10 mutan pada `swapVehicles`. Kesepuluhnya killed oleh MR-7, karena relasi involusi memeriksa
    seluruh atribut dokumen (id, kendaraan, status, waktu).
-5. **Determinisme.** Setiap MR memakai `Random(seed)` sendiri, sehingga data uji identik di setiap eksekusi dan tidak bergantung pada urutan test.
+5. **Revisi relasi MR-8 dan MR-11 (2026-12-17).** Relasi kedua MR dilonggarkan agar hanya memeriksa
+   relasi antar-eksekusi, bukan nilai keluaran pasti:
+   - MR-8: source disetujui (`newStatus` tidak null) dan follow-up ditolak (`newStatus` null, `error` tidak null).
+     Pemeriksaan nilai `'APPROVAL_2'` dan pesan `'Kendaraan bentrok'` dihapus.
+   - MR-11 (a) dan (b): `category.index` follow-up > `category.index` source, menggantikan
+     pemeriksaan kategori follow-up `== hardUnavailable`. Prasyarat pada source (free / soft-booked) tetap.
+   Setelah revisi, mutation analysis dijalankan ulang. Hasilnya sama dengan run 2026-11-14: 56 killed,
+   16 survived, dan daftar mutan survived identik. Tidak ada mutan yang statusnya berubah.
+6. **Determinisme.** Setiap MR memakai `Random(seed)` sendiri, sehingga data uji identik di setiap eksekusi dan tidak bergantung pada urutan test.
 
 ## 5. Eksekusi MT pada program asli
 
-`flutter test test/booking_logic_mt_test.dart`: **14/14 test lulus** (11 MR; MR-11 punya 2 skenario,
-ditambah 1 blok per MR lainnya). Tidak ada pelanggaran MR pada program asli.
+`flutter test test/booking_logic_mt_test.dart`: **12/12 test lulus** (11 MR; MR-11 punya 2 skenario,
+ditambah 1 blok per MR lainnya, sehingga 10 + 2 = 12 blok `test()`). Tidak ada pelanggaran MR pada program asli.
 
 | MR | Fungsi | Jumlah pasangan source/follow-up |
 |---|---|---|
