@@ -127,3 +127,92 @@ Kesimpulannya, fault berupa pergeseran konstanta batas ini **tidak terdeteksi ol
    pada kedua iterasi.
 4. **Lingkungan.** Pada run 2026-12-17, mutation analysis kedua iterasi dijalankan berurutan pada versi
    yang sama: Flutter 3.50.1 (channel stable), Dart 3.14.0, `mutation_test` 1.8.0.
+
+## 7. Temuan kesalahan program: `otherBookingId`
+
+Bagian ini memisahkan dua jenis pernyataan:
+- **[Dibuktikan test]**: teramati langsung dari eksekusi `test/booking_logic_defect_test.dart`.
+- **[Pembacaan kode]**: kesimpulan dari membaca kode sumber, belum dibuktikan oleh test yang dijalankan.
+
+### 7.1 Relasi yang diuji dan data uji [Dibuktikan test]
+
+- **Relasi:** invariansi terhadap urutan jadwal. Jika daftar `bookings` hanya diubah urutannya, hasil
+  `classifyVehicles` harus identik, termasuk `otherBookingId` untuk setiap kendaraan. MR-6 hanya memeriksa
+  `vehicleId` dan `category`, tidak memeriksa `otherBookingId`.
+- **Data uji (contoh minimal):** kendaraan `['v0', 'v1', 'v2']`, `currentBookingId: 'current'`,
+  `currentVehicleId: null`, dan dua booking soft pada kendaraan yang sama:
+  - `s1`: `v0`, `SUBMITTED`, 2026-09-01 00:00–02:00
+  - `s2`: `v0`, `APPROVAL_1`, 2026-09-01 01:00–03:00
+- **Source:** urutan `[s1, s2]`. **Follow-up:** permutasi acak `[s1, s2]` dengan `Random(2026)`, 20 iterasi.
+
+### 7.2 Hasil aktual [Dibuktikan test]
+
+Perintah: `flutter test test/booking_logic_defect_test.dart` (Flutter 3.50.1, Dart 3.14.0), exit code 1.
+Output apa adanya:
+
+```
+00:00 +0: loading C:/Users/LENOVO/pintra/test/booking_logic_defect_test.dart
+00:00 +0: Defect: classifyVehicles otherBookingId bergantung urutan bookings permutasi bookings (seed tetap) tidak mengubah otherBookingId
+00:00 +0 -1: Defect: classifyVehicles otherBookingId bergantung urutan bookings permutasi bookings (seed tetap) tidak mengubah otherBookingId [E]
+  Expected: 's2'
+    Actual: 's1'
+     Which: is different.
+            Expected: s2
+              Actual: s1
+                       ^
+             Differ at offset 1
+  pelanggaran relasi invariansi terhadap urutan jadwal: otherBookingId berbeda antara urutan source dan follow-up (iterasi 1, urutan [s2, s1], kendaraan v0)
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\booking_logic_defect_test.dart 39:5            expectSameClassification
+  test\booking_logic_defect_test.dart 63:9            main.<fn>.<fn>
+  
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/LENOVO/pintra/test/booking_logic_defect_test.dart: Defect: classifyVehicles otherBookingId bergantung urutan bookings permutasi bookings (seed tetap) tidak mengubah otherBookingId
+```
+
+Pada output ini, `Expected` adalah nilai dari eksekusi source (`[s1, s2]` menghasilkan `s2`) dan `Actual`
+adalah nilai dari eksekusi follow-up (`[s2, s1]` menghasilkan `s1`). Test tidak menetapkan booking mana yang
+benar. Yang dibuktikan hanya bahwa `otherBookingId` untuk `v0` **berubah ketika urutan jadwal diubah**,
+sehingga relasi invariansi dilanggar.
+
+### 7.3 Penyebab di `classifyVehicles` [Pembacaan kode]
+
+Di `lib/utils/booking_logic.dart`, booking soft disimpan dalam peta `soft` (vehicleId → bookingId):
+
+```dart
+soft[b.vehicleId] = b.id;
+```
+
+Jika satu kendaraan memiliki lebih dari satu booking soft, setiap penulisan menimpa nilai sebelumnya.
+Akibatnya, `otherBookingId` bernilai booking soft yang diproses **terakhir**. Penjelasan ini konsisten dengan
+hasil 7.2, tetapi test hanya membuktikan gejalanya (ketergantungan pada urutan), bukan baris penyebabnya.
+
+### 7.4 Dampak di `detail_peminjaman_page.dart` [Pembacaan kode]
+
+Dampak di aplikasi **belum dibuktikan oleh test**. Bagian ini hanya hasil pembacaan kode
+`lib/features/vehicle/detail_peminjaman_page.dart`:
+
+- `_showSelectVehicleDialog` menggabungkan hasil dua query Firestore (ON_GOING, lalu status soft) tanpa
+  `orderBy`, lalu meneruskannya ke `classifyVehicles`. `otherBookingId` hasil klasifikasi disimpan pada
+  item kendaraan yang dapat dipilih.
+- `_updateVehicle` memakai `otherBookingId` untuk menentukan **booking lain yang kendaraannya ditukar**.
+  Booking tersebut menerima kendaraan lama milik booking ini (`swapVehicles`), lalu dokumen dan riwayatnya
+  diperbarui di Firestore.
+- Jika kendaraan yang dipilih memiliki lebih dari satu booking soft, hanya satu yang ikut ditukar, yaitu
+  booking yang kebetulan diproses terakhir. Booking soft lain pada kendaraan itu tidak ikut diubah.
+- **Penukaran tidak memeriksa bentrok waktu.** `isTimeConflict` hanya dipanggil di `_approveBooking`, tidak
+  di `_updateVehicle`. `classifyVehicles` juga tidak mempertimbangkan waktu jadwal sama sekali. Jadi booking
+  lain dapat dipindahkan ke kendaraan lama tanpa pemeriksaan apakah kendaraan itu sudah terpakai pada rentang
+  waktunya, dan booking yang dipilih untuk ditukar belum tentu beririsan waktunya dengan booking ini.
+
+### 7.5 Hubungan dengan mutation analysis
+
+- `test/booking_logic_defect_test.dart` **berada di luar mutation analysis**. File ini tidak dijalankan oleh
+  `mutation_test.xml` maupun `mutation_test_v2.xml`.
+- Karena itu, test ini **tidak memengaruhi mutation score** iterasi 1 (77,78%) maupun iterasi 2 (94,44%).
+- Kode `classifyVehicles` **sengaja belum diperbaiki**, supaya mutan dan skor kedua iterasi tetap dihitung
+  pada kode yang sama. Test ini diperkirakan tetap gagal sampai kode diperbaiki.
